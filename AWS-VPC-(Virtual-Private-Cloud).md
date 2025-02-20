@@ -81,3 +81,69 @@
 4. SG: All rules are evaluated before deciding to allow traffic, NACL: Rules are evaluated in order.
 5. SG: Applies to an EC2 instance when specified, NACL: Automatically applies to all EC2 instances in the subnet to which it is associated.
 
+## VPC Peering
+1. Privately connect two VPCs using the AWS network.
+2. Must not have overlapping CIDR.
+3. VPC Peering connection is not transitive (A--> B, B--> C does not mean A--> C)
+4. It is a must to update the route tables in each VPC's subnets to ensure EC2 instances can communicate with each other.
+5. We can create a VPC Peering connection between VPCs in different AWS accounts/regions.
+
+## VPC Endpoints (AWS PrivateLink)
+1. VPC Endpoints allow us to connect to AWS services using a private network instead of using the public internet..
+2. They remove the need for IGW, and NATGW to access AWS services.
+3. Types of endpoints - I) Interface Endpoints: support most of the AWS services II) Gateway Endpoints: support S3 and DynamoDB, it is free.
+
+## Scenario - Lambda in VPC accessing DynamoDB
+1. Option 1: Access from the public internet
+* Lambda is in the Private subnet of VPC, It will require a NAT Gateway in the Public subnet and an Internet Gateway in the Public subnet. In this way, DynamoDB will be accessed using public internet.
+2. Option 2: Access using VPC Gateway Endpoint (free and better)
+* Deploy a VPC Gateway Endpoint for DynamoDB
+* Change the route tables
+
+## VPC Flow Logs
+1. Capture information about IP traffic going into our network.
+2. Flow logs data into S3 (further can be queried using Athena), CloudWatch and Kinesis Data Firehose.
+3. Information contained in the VPC Flow Logs - Source Address and Source Port, Destination Address and Destination Port, Action (Accept/Reject).
+4. Architectures to analyse VPC Flow Logs:
+* VPC Flow Logs -> CloudWatch Logs -> CloudWatch Contributor Insights -> Top 10 IP Addresses
+* VPC Flow Logs -> CloudWatch Logs -> CloudWatch Alarm -> Amazon SNS
+* VPC Flow Logs -> S3 Bucket -> Amazon Athena -> Amazon QuickSight
+
+## AWS Site-to-Site VPN
+1. Used to create a secure connection between your data centre or branch office and your AWS resources using IP Security (IPSec) tunnels.
+2. Virtual Private Gateway (VGW): Created and attached to the VPC from which you want to create the Site-to-Site VPN connection.
+3. Customer Gateway (CGW): Software application or physical device on the customer side of the VPN connection.
+4. Customer Gateway Device (On-Premise): Which IP address to use?
+* It should be a public internet-routable IP address.
+* If it has a private IP, it will be behind NAT Gateway so NAT Gateway's public IP address will be used.
+5. Important step: enable Route Propagation for the Virtual Private Gateway (VGW) in the route table associated with our subnets.
+6. If we try to ping our EC2 instance (hosted in our subnet inside VPC) from on-premise Customer Gateway, we must need to add ICMP protocol in the inbound rules of the security group associated with this EC2 instance.
+
+## AWS VPN Cloud Hub
+1. Provide secure communication between multiple sites if you have multiple VPN connections.
+2. Low-cost hub and spoke model.
+3. To set it up, connect multiple VPN connections on the same VGW.
+
+## Direct Connect (DX)
+1. Provides a dedicated private connection from a remote network to your VPC.
+2. Direct Connect Gateway: If you want to setup a Direct Connect to one or more VPC in many different regions (of the same account), you must use a Direct Connect Gateway.
+3. Connection Types:
+* Hosted Connection: 50 Mbps to 10 Gbps
+* Dedicated Connection: 1 Gbps to 100 Gbps
+4. Lead times are often longer than 1 month to establish a new connection.
+5. Direct Connect - Encryption:
+* Data in transit is not encrypted but is private.
+* AWS DX + VPN = provide encrypted private connection
+6. In case Direct Connect fails, you can set up a backup Direct Connect connection (expansive) or a Site-to-Site VPN connection.
+
+## Transit Gateway
+1. For having transitive peering between thousands of VPC and on-premises, hub and spoke connection.
+2. It is a regional resource but can work across regions.
+3. Can also work cross-account.
+4. Transit Gateways across regions can also be peered.
+5. Support IP Multicast (not supported by any other AWS service)
+
+
+
+
+
