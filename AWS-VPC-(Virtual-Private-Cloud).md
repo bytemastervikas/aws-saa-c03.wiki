@@ -143,6 +143,31 @@
 4. Transit Gateways across regions can also be peered.
 5. Support IP Multicast (not supported by any other AWS service)
 
+## VPC Traffic Mirroring
+1. Allow you to capture and inspect network traffic in your VPC.
+2. Route the traffic to security appliances that you manage (via Network Load Balancer)
+3. Use case: content inspection, threat monitoring, troubleshooting etc.
+
+## What is IPv6
+1. 3.4 * 10 power 38 unique IP addresses.
+2. Every IPv6 address in AWS is public and internet-routable (no private range).
+
+## IPv6 in VPC
+1. You can enable IPv6 (these are all public addresses) to operate in dual-stack mode (because IPv4 will always be attached to VPC)
+2. So in this case an EC2 instance will get a - Private IPv4 and Public IPv6.
+3. They can communicate using either IPv4 or IPv6 to the internet through Internet Gateway.
+4. Scenario - If you can not launch an EC2 instance in your subnet
+* It is not because it can not acquire and IPv6.
+* It's because there are no available IPv4 in your subnet, so create a new IPv4 CIDR in your subnet.
+
+## Egress-only Internet Gateway
+1. Used for IPv6 only. (Similar to NAT Gateway but only for IPv6)
+2. Allow instances in your VPC to outbound connections over IPv6 but restricting the inbound connections.
+3. Rout table updation is required.
+
+## AWS Network Firewall
+1. Protect your entire Amazon VPC
+2. From layer 3 (Transport Layer) to layer 7 (application layer) protection.
 
 
 
