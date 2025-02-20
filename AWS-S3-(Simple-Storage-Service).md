@@ -71,14 +71,31 @@
 
 ## S3 - Storage Classes
 1. Amazon S3 Standard - General Purpose
+* Used for frequently accessed data.
+* Low latency and high throughput.
+
 2. Amazon S3 Standard - Infrequent Access (IA)
+* low cost than S3 Standard
+
 3. Amazon S3 One Zone - Infrequent Access
+* High durability in a single AZ.
+* But data lost when AZ is destroyed.
+
 4. Amazon S3 Glacier Instant Retrieval
+* Milisecond retrieval
+* Minimum storage duration: 90 days
+
 5. Amazon S3 Glacier Flexible Retrieval
+* expedited 
+
 6. Amazon S3 Glacier Deep Archive
 7. Amazon S3 Intelligent Tiering
 
 1. Can move between classes manually or using S3 Lifecycle configurations.
+
+## S3 - Durability and Availability
+1. High durability: 11 9's
+2. Same for all storage classes.
 
 
 
