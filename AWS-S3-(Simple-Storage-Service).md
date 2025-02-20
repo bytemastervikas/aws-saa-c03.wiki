@@ -24,6 +24,7 @@
 * Effect: Allow or Deny
 * Action: Set of API to Allow or Deny
 * Principal: The account or user to apply the policy to
+
 `{
     "Version": "2012-10-17",
     "Statement": [
@@ -46,6 +47,39 @@
 * Grant public access to the bucket.
 * Force objects to be encrypted at upload (through conditions)
 * Grant access to another account (cross account).
+
+## S3 - Versioning
+1. It is best practice to version your buckets.
+2. Any file that is not versioned prior to enabling versioning will have version "null".
+3. Suspending versioning does not delete the previous versions.
+
+## S3 - Replication (CRR & SRR)
+1. Must enable versioning in source and destination buckets.
+2. Cross Region Replication (CRR)
+* compliance, lower latency access
+3. Same Region Replication (SRR)
+* log aggregation, live replication between production and test accounts
+4. Replication is asynchronous.
+5. Buckets can be in different AWS accounts.
+6. Must give proper IAM permissions to S3.
+7. After you enable replication only new objects are replicated.
+8. Optionally, you can replicate existing objects using S3 Batch Replication.
+9. For DELETE operations:
+* can replicate delete markers from source to target (optional setting).
+* Deletions with version ID are not replicated (to avoid malicious deletes).
+10. There is no chaining of replication.
+
+## S3 - Storage Classes
+1. Amazon S3 Standard - General Purpose
+2. Amazon S3 Standard - Infrequent Access (IA)
+3. Amazon S3 One Zone - Infrequent Access
+4. Amazon S3 Glacier Instant Retrieval
+5. Amazon S3 Glacier Flexible Retrieval
+6. Amazon S3 Glacier Deep Archive
+7. Amazon S3 Intelligent Tiering
+
+1. Can move between classes manually or using S3 Lifecycle configurations.
+
 
 
 
