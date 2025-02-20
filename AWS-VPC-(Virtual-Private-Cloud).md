@@ -1,3 +1,5 @@
 ## Virtual Private Cloud (VPC)
 
-1. 
+## Understanding CIDR
+1. CIDR stand for - Classless Inter-Domain Routing
+2. dsafljfd
