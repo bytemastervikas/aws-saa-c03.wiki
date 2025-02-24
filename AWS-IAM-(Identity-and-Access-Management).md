@@ -81,14 +81,14 @@
 
 
 ## IAM Roles vs Resource Based Policies
-1. For the cross account:
-* Attaching a resource based policy to a resource (example: S3 bucket policy).
-* OR using a Role as a proxy
-2. When you assume a Role:
-* You give up your original permissions and take the permissions assigned to the role.
-3. When resource based policies are assigned:
-* The principal does not have to give up his permissions.
+1. Resource Based Policies:
+* For cross account access
+* When resource based policies are assigned, The principal does not have to give up his permissions.
 * Example: User in Account A needs to scan a DynamoDB table in Account A and dump it in S3 bucket in Account B.
+2. Role based access:
+* You give up your original permissions and take the permissions assigned to the role.
+* AWS Services Accessing Other AWS Services: Example: An EC2 instance accessing an S3 bucket using an IAM Role attached to the instance.
+
 
 ## IAM Permission Boundaries
 1. It is an advanced feature to use a managed policy to set the maximum permissions an IAM entity can get.
