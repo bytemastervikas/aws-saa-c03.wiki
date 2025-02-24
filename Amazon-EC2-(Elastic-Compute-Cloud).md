@@ -80,3 +80,43 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 * Use cases - Cassandra, Kafka, Hbase.
 
 
+## EBS Volume
+1. A network drive that we can attach to our instance. Since it is a network drive, it uses network to communicate with the instance so there might be a bit of latency.
+2. They can only be mounted to one instance at a time.
+3. They are bound to a specific availability zone.
+4. Has a provisioned capacity (size in GBs, and IOPS) - Billing is for the provisioned capacity.
+
+## EC2 Instance Store
+1. If you need a high-performance hardware disk, use EC2 instance store.
+2. Better I/O performance.
+3. EC2 Instance store lose their storage if they are stopped (ephemeral).
+4. Minimum IOPS is greater than 32000 (i.e. EC2 Instance store has very high IOPS)
+
+## EBS Volume Types
+1. General Purpose SSD
+* Cost-effective, low-latency
+* From 1 GB to 16 TB
+1.1 gp2 
+* Baseline of 3000 IOPS, can increase IOPS up to 16000.
+* The size of the volume and IOPS are linked.
+1.2 gp3
+* Baseline of 3000 IOPS, can increase IOPS up to 16000.
+
+2. Provisioned IOPS (PIOPS) SSD
+* For critical applications which require more than 16000 IOPS performance.
+* Great for database workloads.
+* It supports EBS Multi-attach.
+2.1 io1
+* Max PIOPS: 64000 for Nitro EC2 Instances and 32000 for others.
+* Can increase PIOPS independently from storage size.
+2.2 io2 Block express
+* Sub millisecond latency
+
+3. Hard Disk Drive (HDD)
+* It can not be a root volume. Only gp2/gp3 and io1/io2 can be used as root volume.
+3.1 Throughput Optimized HDD (st1)
+* Max IOPS 500
+* Use case - Big data, Data warehousing, Log processing.
+3.2 Cold HDD (sc1)
+* Max IOPS 250
+* For the data that is infrequently accessed.
