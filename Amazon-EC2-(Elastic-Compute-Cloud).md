@@ -96,9 +96,11 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 1. General Purpose SSD
 * Cost-effective, low-latency
 * From 1 GB to 16 TB
+
 1.1 gp2 
 * Baseline of 3000 IOPS, can increase IOPS up to 16000.
 * The size of the volume and IOPS are linked.
+
 1.2 gp3
 * Baseline of 3000 IOPS, can increase IOPS up to 16000.
 
@@ -106,6 +108,7 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 * For critical applications which require more than 16000 IOPS performance.
 * Great for database workloads.
 * It supports EBS Multi-attach.
+
 2.1 io1
 * Max PIOPS: 64000 for Nitro EC2 Instances and 32000 for others.
 * Can increase PIOPS independently from storage size.
@@ -114,9 +117,11 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 
 3. Hard Disk Drive (HDD)
 * It can not be a root volume. Only gp2/gp3 and io1/io2 can be used as root volume.
+
 3.1 Throughput Optimized HDD (st1)
 * Max IOPS 500
 * Use case - Big data, Data warehousing, Log processing.
+
 3.2 Cold HDD (sc1)
 * Max IOPS 250
 * For the data that is infrequently accessed.
