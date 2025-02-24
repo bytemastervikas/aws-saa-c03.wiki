@@ -103,6 +103,7 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 
 1.2 gp3
 * Baseline of 3000 IOPS, can increase IOPS up to 16000.
+* Can increase IOPS independently from storage size.
 
 2. Provisioned IOPS (PIOPS) SSD
 * For critical applications which require more than 16000 IOPS performance.
@@ -125,3 +126,18 @@ With Dedicated Host the physical server is basically yours. It does not change, 
 3.2 Cold HDD (sc1)
 * Max IOPS 250
 * For the data that is infrequently accessed.
+
+## Encryption: encrypt an unencrypted EBS volume
+1. Create an EBS snapshot of the volume.
+2. Encrypt the EBS snapshot.
+3. Create the new EBS volume from the snapshot (the volume will also be encrypted).
+4. Now we can attach the encrypted volume to the original instance.
+
+
+## Amazon EFS - Elastic File System
+1. It is a managed NFS (Network File System) that can be mounted on many EC2 instances.
+2. EFS works with EC2 Instances in multi-AZ.
+3. Highly available and scalable but expansive.
+4. Use a security group to control access to EFS.
+5. Compatible with Linux based AMIs (not Windows).
+6. Have storage tiers such as Standard, Infrequent Access and Archive. Use lifecycle rule to leverage the storage tiers.
